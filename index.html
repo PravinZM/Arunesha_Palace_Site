@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arunesha Palace — Luxury Stays</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        purple: {
+                            DEFAULT: '#3D0066',
+                            dark: '#2A0047',
+                            light: '#52008A',
+                        },
+                        gold: {
+                            DEFAULT: '#F5C542',
+                            hover: '#E5B42F',
+                            light: '#FDF0CD',
+                        },
+                        dark: {
+                            DEFAULT: '#1E1E1E',
+                            muted: '#5F5F5F',
+                        },
+                        luxurybg: '#F8F6FB',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- AOS Animations CSS CDN -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom Style override stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- EmailJS SDK CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- AOS Animations JS CDN -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body class="bg-luxurybg text-dark font-sans select-none antialiased">
+
+    <!-- LUXURY PRELOADER -->
+    <div id="preloader" class="fixed inset-0 bg-purple-dark flex flex-col items-center justify-center text-white">
+        <div class="relative flex flex-col items-center">
+            <!-- Royal logo animation -->
+            <svg class="h-20 w-20 text-gold animate-spin-slow mb-6" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="50" cy="50" r="45" stroke="#F5C542" stroke-dasharray="3 3" />
+                <circle cx="50" cy="50" r="38" stroke="#F5C542" />
+                <path d="M50,15 L58,38 L85,38 L63,54 L72,80 L50,64 L28,80 L37,54 L15,38 L42,38 Z" fill="#F5C542" fill-opacity="0.15" stroke="#F5C542" />
+                <circle cx="50" cy="50" r="6" fill="#F5C542" />
+            </svg>
+            <div class="text-center">
+                <h1 class="text-xl md:text-2xl font-bold font-display tracking-widest leading-none shimmer-text">ARUNESHA PALACE</h1>
+                <span class="block text-[9px] font-bold tracking-[0.3em] text-gold uppercase mt-2">Luxury Stays</span>
+            </div>
+            <!-- Progress bar -->
+            <div class="w-40 h-[1px] bg-white/10 mt-8 rounded-full overflow-hidden">
+                <div class="h-full bg-gold w-0" id="preloader-bar" style="width: 0%; transition: width 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 1 — NAVBAR -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-500 ease-in-out py-4 px-6 md:px-12 flex justify-between items-center text-white">
+        <!-- Brand / Logo -->
+        <a href="#home" class="flex items-center group">
+            <svg class="h-10 w-10 text-gold mr-3 transition-transform duration-700 group-hover:rotate-180" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="50" cy="50" r="45" stroke="#F5C542" stroke-dasharray="2 2" />
+                <circle cx="50" cy="50" r="38" stroke="#F5C542" />
+                <path d="M50,15 L58,38 L85,38 L63,54 L72,80 L50,64 L28,80 L37,54 L15,38 L42,38 Z" fill="#F5C542" fill-opacity="0.15" stroke="#F5C542" />
+                <circle cx="50" cy="50" r="8" fill="#F5C542" />
+            </svg>
+            <div>
+                <span class="block text-lg font-bold font-display tracking-wider leading-tight text-white group-hover:text-gold transition-colors">ARUNESHA PALACE</span>
+                <span class="block text-[9px] font-semibold tracking-[0.25em] text-gold uppercase">Luxury Stays</span>
+            </div>
+        </a>
+
+        <!-- Center Navigation (Desktop) -->
+        <div class="hidden lg:flex space-x-6 text-sm font-medium tracking-wide uppercase">
+            <a href="#home" class="nav-link active py-2">Home</a>
+            <a href="#rooms" class="nav-link py-2">Rooms</a>
+            <a href="#suites" class="nav-link py-2">Suites</a>
+            <a href="#facilities" class="nav-link py-2">Facilities</a>
+            <a href="#offers" class="nav-link py-2">Offers</a>
+            <a href="#gallery" class="nav-link py-2">Gallery</a>
+            <a href="#about" class="nav-link py-2">About Us</a>
+            <a href="#contact" class="nav-link py-2">Contact</a>
+        </div>
+
+        <!-- Right Side Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+            <a href="tel:+917598326000" class="border border-white/40 hover:border-gold hover:text-gold px-4 py-2 rounded text-xs font-semibold tracking-wider transition-all flex items-center">
+                <i data-lucide="phone" class="h-3.5 w-3.5 mr-2"></i> +91 75983 26000
+            </a>
+            <a href="#booking-card" class="bg-gold hover:bg-gold-hover text-purple-dark px-5 py-2.5 rounded font-bold text-xs tracking-wider transition-all uppercase shadow-lg shadow-gold/20">
+                Book Now
+            </a>
+        </div>
+
+        <!-- Hamburger Button (Mobile) -->
+        <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-gold transition-colors p-2 focus:outline-none" aria-label="Toggle Menu">
+            <i data-lucide="menu" id="menu-icon-open" class="h-6 w-6"></i>
+            <i data-lucide="x" id="menu-icon-close" class="h-6 w-6 hidden"></i>
+        </button>
+
+        <!-- Mobile Menu Slider Overlay -->
+        <div id="mobile-menu" class="hidden absolute top-[73px] left-0 right-0 bg-purple-gradient flex-col py-6 px-8 border-b border-gold/15 text-center space-y-4 lg:hidden animate-fade-in-up">
+            <a href="#home" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Home</a>
+            <a href="#rooms" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Rooms</a>
+            <a href="#suites" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Suites</a>
+            <a href="#facilities" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Facilities</a>
+            <a href="#offers" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Offers</a>
+            <a href="#gallery" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Gallery</a>
+            <a href="#about" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">About Us</a>
+            <a href="#contact" class="block py-2 text-white hover:text-gold font-medium uppercase tracking-wider text-sm transition-all border-b border-white/5">Contact</a>
+            <div class="pt-4 flex flex-col space-y-3">
+                <a href="tel:+917598326000" class="border border-white/30 hover:border-gold hover:text-gold px-4 py-2.5 rounded text-xs font-semibold tracking-wider transition-all flex items-center justify-center">
+                    <i data-lucide="phone" class="h-3.5 w-3.5 mr-2"></i> +91 75983 26000
+                </a>
+                <a href="#booking-card" class="bg-gold text-purple-dark px-5 py-3 rounded font-bold text-xs tracking-wider transition-all uppercase shadow-lg shadow-gold/20">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- SECTION 2 — HERO SECTION -->
+    <header id="home" class="relative min-h-[95vh] lg:h-screen flex items-center bg-black overflow-hidden">
+        <!-- Parallax Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/purple_arunesha.png" alt="Arunesha Palace Exterior" class="w-full h-full object-cover object-center scale-105 select-none opacity-85">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Hero Content Overlay -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-32 lg:pt-20 pb-40 flex flex-col justify-center text-white">
+            <div class="max-w-3xl animate-fade-in-up">
+                <!-- Golden Badge line -->
+                <div class="flex items-center space-x-2 mb-4">
+                    <span class="h-[1px] w-8 bg-gold"></span>
+                    <span class="text-[11px] md:text-xs font-bold tracking-[0.3em] text-gold uppercase">Royal Haven of Heritage & Comfort</span>
+                </div>
+                
+                <!-- Main Header Title -->
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold font-display uppercase tracking-wide leading-tight mb-6">
+                    Experience Luxury<br>
+                    Beyond <span class="text-gold relative inline-block">EXPECTATIONS</span>
+                </h1>
+                
+                <!-- Subtext -->
+                <p class="text-sm md:text-lg text-white/80 max-w-xl font-normal leading-relaxed mb-10">
+                    Discover unparalleled comfort and world-class hospitality. Your perfect stay awaits inside the majestic halls of Arunesha Palace.
+                </p>
+
+                <!-- Hero CTA Buttons -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="#rooms" class="bg-gold hover:bg-gold-hover text-purple-dark px-6 py-4 rounded font-bold text-xs tracking-widest uppercase transition-all flex items-center shadow-lg shadow-gold/10 hover-lift">
+                        Explore Rooms <i data-lucide="arrow-right" class="h-4 w-4 ml-2"></i>
+                    </a>
+                    <button id="watch-video-btn" class="border border-white/60 hover:border-gold hover:text-gold text-white px-6 py-4 rounded font-bold text-xs tracking-widest uppercase transition-all flex items-center hover-lift">
+                        <i data-lucide="play" class="h-4 w-4 mr-2 fill-current"></i> Watch Video
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave divider at bottom of hero -->
+        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-10 translate-y-[1px]">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-12 text-luxurybg fill-current">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,88.43,26.85,150.78,43.84,217.47,56.44,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </header>
+
+
+    <!-- SECTION 3 — BOOKING SEARCH CARD -->
+    <section id="booking-card" class="relative z-20 max-w-7xl mx-auto px-6 md:px-12 -mt-24 md:-mt-20">
+        <div class="glass-card rounded-2xl p-6 shadow-2xl flex flex-col lg:flex-row gap-4 items-center">
+            
+            <!-- Check-In Date field -->
+            <div class="relative w-full lg:w-[25%] flex items-center p-3 border border-purple/10 rounded-xl hover:border-purple/30 bg-white/50 transition-all cursor-pointer luxury-date-wrapper">
+                <!-- Visual hidden input -->
+                <input type="date" id="check-in-date" value="2025-05-28" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="updateCustomDateDisplay('check-in')">
+                <div class="bg-purple/10 p-2.5 rounded-full text-purple mr-4">
+                    <i data-lucide="calendar" class="h-5 w-5"></i>
+                </div>
+                <div class="flex-1 select-none">
+                    <span class="block text-[10px] uppercase font-bold tracking-wider text-purple-dark/50">Check-In</span>
+                    <span id="check-in-display-val" class="block font-bold text-sm text-purple-dark">28 May 2025</span>
+                    <span id="check-in-display-day" class="block text-[10px] text-dark/60 font-semibold">Wednesday</span>
+                </div>
+            </div>
+
+            <!-- Check-Out Date field -->
+            <div class="relative w-full lg:w-[25%] flex items-center p-3 border border-purple/10 rounded-xl hover:border-purple/30 bg-white/50 transition-all cursor-pointer luxury-date-wrapper">
+                <!-- Visual hidden input -->
+                <input type="date" id="check-out-date" value="2025-05-30" class="absolute inset-0 opacity-0 cursor-pointer z-10" onchange="updateCustomDateDisplay('check-out')">
+                <div class="bg-purple/10 p-2.5 rounded-full text-purple mr-4">
+                    <i data-lucide="calendar" class="h-5 w-5"></i>
+                </div>
+                <div class="flex-1 select-none">
+                    <span class="block text-[10px] uppercase font-bold tracking-wider text-purple-dark/50">Check-Out</span>
+                    <span id="check-out-display-val" class="block font-bold text-sm text-purple-dark">30 May 2025</span>
+                    <span id="check-out-display-day" class="block text-[10px] text-dark/60 font-semibold">Friday</span>
+                </div>
+            </div>
+
+            <!-- Guests & Rooms field (with dropdown trigger) -->
+            <div class="relative w-full lg:w-[28%]">
+                <button type="button" id="guests-input-btn" class="w-full flex items-center p-3 border border-purple/10 rounded-xl hover:border-purple/30 bg-white/50 transition-all text-left">
+                    <div class="bg-purple/10 p-2.5 rounded-full text-purple mr-4">
+                        <i data-lucide="user" class="h-5 w-5"></i>
+                    </div>
+                    <div class="flex-1 select-none">
+                        <span class="block text-[10px] uppercase font-bold tracking-wider text-purple-dark/50">Guests & Rooms</span>
+                        <span id="guests-display" class="block font-bold text-sm text-purple-dark">2 Guests, 1 Room</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="h-4 w-4 text-purple-dark/50 ml-2"></i>
+                </button>
+
+                <!-- Guests Configuration Dropdown Menu -->
+                <div id="guests-dropdown" class="dropdown-menu absolute left-0 right-0 mt-2 bg-white rounded-xl shadow-2xl p-5 border border-purple/10 z-30 space-y-4">
+                    <!-- Adults -->
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="block font-bold text-sm text-purple-dark">Adults</span>
+                            <span class="block text-[10px] text-dark/50">Age 13 or above</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button type="button" id="adults-dec" class="h-8 w-8 rounded-full border border-purple/20 flex items-center justify-center text-purple hover:bg-purple/10 transition-colors font-bold text-lg">-</button>
+                            <span id="adults-val" class="font-bold text-sm text-purple-dark w-4 text-center">2</span>
+                            <button type="button" id="adults-inc" class="h-8 w-8 rounded-full border border-purple/20 flex items-center justify-center text-purple hover:bg-purple/10 transition-colors font-bold text-lg">+</button>
+                        </div>
+                    </div>
+                    <!-- Children -->
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="block font-bold text-sm text-purple-dark">Children</span>
+                            <span class="block text-[10px] text-dark/50">Ages 0 - 12</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button type="button" id="kids-dec" class="h-8 w-8 rounded-full border border-purple/20 flex items-center justify-center text-purple hover:bg-purple/10 transition-colors font-bold text-lg">-</button>
+                            <span id="kids-val" class="font-bold text-sm text-purple-dark w-4 text-center">0</span>
+                            <button type="button" id="kids-inc" class="h-8 w-8 rounded-full border border-purple/20 flex items-center justify-center text-purple hover:bg-purple/10 transition-colors font-bold text-lg">+</button>
+                        </div>
+                    </div>
+                    <hr class="border-purple/5">
+                    <!-- Rooms -->
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="block font-bold text-sm text-purple-dark">Rooms</span>
+                            <span class="block text-[10px] text-dark/50">Booking configuration</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button type="button" id="rooms-dec" class="h-8 w-8 rounded-full border border-purple/20 flex items-center justify-center text-purple hover:bg-purple/10 transition-colors font-bold text-lg">-</button>
+                            <span id="rooms-val" class="font-bold text-sm text-purple-dark w-4 text-center">1</span>
+                            <button type="button" id="rooms-inc" class="h-8 w-8 rounded-full border border-purple/20 flex items-center justify-center text-purple hover:bg-purple/10 transition-colors font-bold text-lg">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="w-full lg:w-[22%]">
+                <button type="button" id="check-availability-btn" class="w-full bg-gold hover:bg-gold-hover text-purple-dark font-bold text-xs tracking-widest uppercase py-4 px-6 rounded-xl flex items-center justify-center transition-all hover-lift shadow-lg shadow-gold/15">
+                    CHECK AVAILABILITY <i data-lucide="search" class="h-4 w-4 ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SECTION 4 — POPULAR ROOMS SECTION -->
+    <section id="rooms" class="max-w-7xl mx-auto px-6 md:px-12 py-20">
+        <!-- Section Header -->
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <span class="block text-[10px] font-bold tracking-[0.25em] text-purple uppercase mb-2">Our Signature Stays</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-purple-dark">POPULAR ROOMS</h2>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#all-rooms" class="text-xs font-bold tracking-wider text-purple hover:text-purple-light transition-all flex items-center uppercase">
+                    VIEW ALL <i data-lucide="arrow-right" class="h-3.5 w-3.5 ml-1.5"></i>
+                </a>
+                <!-- Slider controllers -->
+                <button id="prev-rooms" class="bg-white text-purple hover:bg-purple hover:text-white p-2.5 rounded-full transition-all flex items-center shadow-lg shadow-purple/15 hover-lift border border-purple/10" aria-label="Previous Slide">
+                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                </button>
+                <button id="next-rooms" class="bg-purple text-white hover:bg-purple-light p-2.5 rounded-full transition-all flex items-center shadow-lg shadow-purple/15 hover-lift" aria-label="Next Slide">
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rooms Slider Container -->
+        <div id="rooms-slider-container" class="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
+            
+            <!-- Card 1: Deluxe Room -->
+            <div class="min-w-[290px] md:min-w-[370px] flex-1 bg-white rounded-2xl shadow-xl shadow-purple/5 overflow-hidden hover-lift snap-start" data-aos="fade-up" data-aos-delay="100">
+                <div class="relative zoom-container h-[240px] md:h-[280px]">
+                    <img src="assets/deluxe_room.png" alt="Deluxe Room" class="w-full h-full object-cover zoom-img">
+                    <!-- Wishlist toggle -->
+                    <button class="wishlist-heart absolute top-4 right-4 bg-black/30 backdrop-blur-md hover:bg-white hover:scale-105 transition-all p-2 rounded-full text-white" aria-label="Add to Wishlist">
+                        <i data-lucide="heart" class="h-4.5 w-4.5"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl md:text-2xl font-bold font-display text-purple-dark mb-4">Deluxe Room</h3>
+                    <!-- Room attributes -->
+                    <div class="flex items-center space-x-6 text-xs text-dark-muted mb-6">
+                        <span class="flex items-center"><i data-lucide="user" class="h-4 w-4 text-purple mr-1.5"></i> 2 Guests</span>
+                        <span class="flex items-center"><i data-lucide="maximize" class="h-4 w-4 text-purple mr-1.5"></i> 28 m²</span>
+                    </div>
+                    <hr class="border-purple/5 mb-4">
+                    <!-- Price and Button -->
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-xl font-bold text-purple-dark">₹3,000</span>
+                            <span class="text-[10px] text-dark-muted font-medium">/ night</span>
+                        </div>
+                        <a href="#room-detail-1" class="border border-purple/30 text-purple hover:bg-purple hover:text-white px-4 py-2 rounded text-xs font-bold tracking-wider transition-all uppercase">
+                            BOOK NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Executive Suite -->
+            <div id="suites" class="min-w-[290px] md:min-w-[370px] flex-1 bg-white rounded-2xl shadow-xl shadow-purple/5 overflow-hidden hover-lift snap-start" data-aos="fade-up" data-aos-delay="200">
+                <div class="relative zoom-container h-[240px] md:h-[280px]">
+                    <img src="assets/executive_suite.png" alt="Executive Suite" class="w-full h-full object-cover zoom-img">
+                    <button class="wishlist-heart absolute top-4 right-4 bg-black/30 backdrop-blur-md hover:bg-white hover:scale-105 transition-all p-2 rounded-full text-white" aria-label="Add to Wishlist">
+                        <i data-lucide="heart" class="h-4.5 w-4.5"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl md:text-2xl font-bold font-display text-purple-dark mb-4">Executive Suite</h3>
+                    <div class="flex items-center space-x-6 text-xs text-dark-muted mb-6">
+                        <span class="flex items-center"><i data-lucide="user" class="h-4 w-4 text-purple mr-1.5"></i> 2 Guests</span>
+                        <span class="flex items-center"><i data-lucide="maximize" class="h-4 w-4 text-purple mr-1.5"></i> 45 m²</span>
+                    </div>
+                    <hr class="border-purple/5 mb-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-xl font-bold text-purple-dark">₹4,500</span>
+                            <span class="text-[10px] text-dark-muted font-medium">/ night</span>
+                        </div>
+                        <a href="#room-detail-2" class="border border-purple/30 text-purple hover:bg-purple hover:text-white px-4 py-2 rounded text-xs font-bold tracking-wider transition-all uppercase">
+                            BOOK NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Premium Suite -->
+            <div class="min-w-[290px] md:min-w-[370px] flex-1 bg-white rounded-2xl shadow-xl shadow-purple/5 overflow-hidden hover-lift snap-start" data-aos="fade-up" data-aos-delay="300">
+                <div class="relative zoom-container h-[240px] md:h-[280px]">
+                    <img src="assets/premium_suite.png" alt="Premium Suite" class="w-full h-full object-cover zoom-img">
+                    <button class="wishlist-heart absolute top-4 right-4 bg-black/30 backdrop-blur-md hover:bg-white hover:scale-105 transition-all p-2 rounded-full text-white" aria-label="Add to Wishlist">
+                        <i data-lucide="heart" class="h-4.5 w-4.5"></i>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl md:text-2xl font-bold font-display text-purple-dark mb-4">Premium Suite</h3>
+                    <div class="flex items-center space-x-6 text-xs text-dark-muted mb-6">
+                        <span class="flex items-center"><i data-lucide="user" class="h-4 w-4 text-purple mr-1.5"></i> 2 Guests</span>
+                        <span class="flex items-center"><i data-lucide="maximize" class="h-4 w-4 text-purple mr-1.5"></i> 80 m²</span>
+                    </div>
+                    <hr class="border-purple/5 mb-4">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-xl font-bold text-purple-dark">₹6,000</span>
+                            <span class="text-[10px] text-dark-muted font-medium">/ night</span>
+                        </div>
+                        <a href="#room-detail-3" class="border border-purple/30 text-purple hover:bg-purple hover:text-white px-4 py-2 rounded text-xs font-bold tracking-wider transition-all uppercase">
+                            BOOK NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 5 & 6 — AMENITIES & SPECIAL OFFER -->
+    <section id="facilities" class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- SECTION 5 — AMENITIES & SERVICES (Left 2/3) -->
+            <div class="w-full lg:w-2/3">
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <span class="block text-[10px] font-bold tracking-[0.25em] text-purple uppercase mb-2">Refined Hospitality Experience</span>
+                        <h2 class="text-3xl font-bold font-display text-purple-dark">AMENITIES & SERVICES</h2>
+                    </div>
+                    <a href="#all-facilities" class="text-xs font-bold tracking-wider text-purple hover:text-purple-light transition-all flex items-center uppercase mb-1">
+                        VIEW ALL <i data-lucide="arrow-right" class="h-3.5 w-3.5 ml-1.5"></i>
+                    </a>
+                </div>
+
+                <!-- Grid of 9 amenities -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    
+                    <!-- Amenity 1 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="wifi" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Free Wi-Fi</span>
+                    </div>
+
+                    <!-- Amenity 2 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="waves" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Swimming Pool</span>
+                    </div>
+
+                    <!-- Amenity 3 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="utensils" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Restaurant</span>
+                    </div>
+
+                    <!-- Amenity 4 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="dumbbell" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Fitness Center</span>
+                    </div>
+
+                    <!-- Amenity 5 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="sparkles" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Spa & Wellness</span>
+                    </div>
+
+                    <!-- Amenity 6 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="coffee" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Room Service</span>
+                    </div>
+
+                    <!-- Amenity 7 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="plane" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Airport Transfer</span>
+                    </div>
+
+                    <!-- Amenity 8 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="bell" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Concierge</span>
+                    </div>
+
+                    <!-- Amenity 9 -->
+                    <div class="bg-white hover:bg-purple/5 border border-purple/5 p-6 rounded-2xl hover-lift flex flex-col items-center justify-center text-center">
+                        <div class="bg-purple/5 p-3 rounded-full text-purple mb-3">
+                            <i data-lucide="shirt" class="h-6 w-6"></i>
+                        </div>
+                        <span class="font-bold text-xs text-purple-dark tracking-wide">Laundry Service</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SECTION 6 — SPECIAL OFFER CARD (Right 1/3) -->
+            <div id="offers" class="w-full lg:w-1/3">
+                <div class="relative special-offer-gradient h-full rounded-2xl p-8 shadow-2xl flex flex-col justify-between overflow-hidden text-white min-h-[380px] hover-lift">
+                    <!-- Gold mandala outline SVG watermark background -->
+                    <div class="absolute bottom-[-50px] right-[-50px] opacity-15 text-gold scale-125">
+                        <svg class="h-64 w-64" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="50" cy="50" r="45" />
+                            <circle cx="50" cy="50" r="35" />
+                            <path d="M50,10 L60,30 L85,30 L65,45 L75,70 L50,55 L25,70 L35,45 L15,30 L40,30 Z" />
+                            <path d="M50,0 L50,100 M0,50 L100,50" />
+                            <circle cx="50" cy="50" r="15" />
+                        </svg>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span class="inline-block bg-white/10 backdrop-blur-md text-gold text-[10px] font-bold tracking-[0.25em] uppercase px-3 py-1.5 rounded-full mb-6 border border-white/10">Special Offer</span>
+                        
+                        <h3 class="text-3xl md:text-4xl font-bold font-display leading-tight mb-2">Summer Escape</h3>
+                        <div class="text-4xl font-bold font-display text-gold mb-4">Up to 30% OFF</div>
+                        
+                        <p class="text-xs text-white/70 max-w-[250px] font-normal leading-relaxed">
+                            Book now and enjoy our exclusive summer package with complimentary spa treatments and dinner reservations.
+                        </p>
+                    </div>
+
+                    <div class="relative z-10 pt-8">
+                        <a href="#booking-card" class="inline-block bg-gold hover:bg-gold-hover text-purple-dark font-bold text-xs tracking-widest uppercase py-3.5 px-8 rounded-xl transition-all hover-lift shadow-lg shadow-gold/20">
+                            BOOK NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 7 — WHY BOOK WITH US -->
+    <section id="about" class="max-w-7xl mx-auto px-6 md:px-12 py-20">
+        <div class="text-center max-w-xl mx-auto mb-16">
+            <span class="block text-[10px] font-bold tracking-[0.25em] text-purple uppercase mb-2">Unmatched Value & Security</span>
+            <h2 class="text-3xl md:text-4xl font-bold font-display text-purple-dark">WHY BOOK WITH US?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Feature Card 1 -->
+            <div class="bg-white border-t-2 border-transparent hover:border-gold p-6 rounded-2xl shadow-xl shadow-purple/5 hover-lift transition-all" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-gold/10 text-gold p-3 rounded-2xl w-fit mb-4">
+                    <i data-lucide="shield-check" class="h-6 w-6"></i>
+                </div>
+                <h3 class="font-bold text-sm text-purple-dark tracking-wide mb-2">Best Price Guarantee</h3>
+                <p class="text-[11px] leading-relaxed text-dark-muted font-normal">
+                    Get the absolute best accommodation rates when you book directly via our portal.
+                </p>
+            </div>
+
+            <!-- Feature Card 2 -->
+            <div class="bg-white border-t-2 border-transparent hover:border-gold p-6 rounded-2xl shadow-xl shadow-purple/5 hover-lift transition-all" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-gold/10 text-gold p-3 rounded-2xl w-fit mb-4">
+                    <i data-lucide="award" class="h-6 w-6"></i>
+                </div>
+                <h3 class="font-bold text-sm text-purple-dark tracking-wide mb-2">Exclusive Benefits</h3>
+                <p class="text-[11px] leading-relaxed text-dark-muted font-normal">
+                    Enjoy complimentary room upgrades, early check-in, late check-out, and welcome treats.
+                </p>
+            </div>
+
+            <!-- Feature Card 3 -->
+            <div class="bg-white border-t-2 border-transparent hover:border-gold p-6 rounded-2xl shadow-xl shadow-purple/5 hover-lift transition-all" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-gold/10 text-gold p-3 rounded-2xl w-fit mb-4">
+                    <i data-lucide="headset" class="h-6 w-6"></i>
+                </div>
+                <h3 class="font-bold text-sm text-purple-dark tracking-wide mb-2">24/7 Support</h3>
+                <p class="text-[11px] leading-relaxed text-dark-muted font-normal">
+                    Our dedicated guest experience team is available round-the-clock to fulfill your requirements.
+                </p>
+            </div>
+
+            <!-- Feature Card 4 -->
+            <div class="bg-white border-t-2 border-transparent hover:border-gold p-6 rounded-2xl shadow-xl shadow-purple/5 hover-lift transition-all" data-aos="fade-up" data-aos-delay="400">
+                <div class="bg-gold/10 text-gold p-3 rounded-2xl w-fit mb-4">
+                    <i data-lucide="lock" class="h-6 w-6"></i>
+                </div>
+                <h3 class="font-bold text-sm text-purple-dark tracking-wide mb-2">Secure Booking</h3>
+                <p class="text-[11px] leading-relaxed text-dark-muted font-normal">
+                    Industry-standard high level encryption ensures your booking and personal data are safe.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 8 — GUEST REVIEWS -->
+    <section class="bg-white py-20 border-y border-purple/5">
+        <div class="max-w-4xl mx-auto px-6 md:px-12 text-center">
+            
+            <div class="mb-10">
+                <span class="block text-[10px] font-bold tracking-[0.25em] text-purple uppercase mb-2">Stories From Our Visitors</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-purple-dark">GUEST REVIEWS</h2>
+            </div>
+
+            <!-- Testimonials Slider Shell -->
+            <div class="relative max-w-2xl mx-auto bg-luxurybg p-8 md:p-12 rounded-2xl shadow-xl shadow-purple/5" data-aos="fade-up">
+                
+                <!-- Review navigation arrows inside review card -->
+                <div class="absolute right-6 top-6 flex space-x-2">
+                    <button id="prev-review" class="bg-white hover:bg-purple text-purple hover:text-white p-1.5 rounded-full transition-all border border-purple/10 flex items-center hover-lift" aria-label="Previous Review">
+                        <i data-lucide="chevron-left" class="h-4 w-4"></i>
+                    </button>
+                    <button id="next-review" class="bg-white hover:bg-purple text-purple hover:text-white p-1.5 rounded-full transition-all border border-purple/10 flex items-center hover-lift" aria-label="Next Review">
+                        <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                    </button>
+                </div>
+
+                <!-- Slide 1 (Active) -->
+                <div class="review-slide active">
+                    <div class="flex flex-col items-center">
+                        <img src="assets/guest_profile.png" alt="Sarah Khan Guest Profile" class="h-16 w-16 rounded-full object-cover border-2 border-gold shadow-md mb-4">
+                        <h4 class="font-bold text-sm text-purple-dark">Sarah Khan</h4>
+                        <!-- Stars -->
+                        <div class="flex space-x-1 text-gold my-2">
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                        </div>
+                        <p class="text-xs md:text-sm text-dark-muted font-normal italic leading-relaxed max-w-lg mt-2">
+                            "Amazing experience! The staff was incredibly helpful and the room was absolutely perfect."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="review-slide">
+                    <div class="flex flex-col items-center">
+                        <div class="h-16 w-16 rounded-full border-2 border-gold shadow-md mb-4 bg-purple/15 flex items-center justify-center font-bold text-purple text-xl">DM</div>
+                        <h4 class="font-bold text-sm text-purple-dark">David Miller</h4>
+                        <div class="flex space-x-1 text-gold my-2">
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                        </div>
+                        <p class="text-xs md:text-sm text-dark-muted font-normal italic leading-relaxed max-w-lg mt-2">
+                            "Outstanding hospitality! The view from our Executive Suite was breathtaking, and the spa treatment was top-tier."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="review-slide">
+                    <div class="flex flex-col items-center">
+                        <div class="h-16 w-16 rounded-full border-2 border-gold shadow-md mb-4 bg-purple/15 flex items-center justify-center font-bold text-purple text-xl">PS</div>
+                        <h4 class="font-bold text-sm text-purple-dark">Priya Sharma</h4>
+                        <div class="flex space-x-1 text-gold my-2">
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                            <i data-lucide="star" class="h-3.5 w-3.5 fill-current"></i>
+                        </div>
+                        <p class="text-xs md:text-sm text-dark-muted font-normal italic leading-relaxed max-w-lg mt-2">
+                            "A truly royal experience. The palace architecture, delicious restaurants, and seamless airport transfer made our vacation memorable."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div class="flex justify-center space-x-2 mt-8">
+                    <button class="review-dot h-2 w-2 rounded-full bg-purple/20 transition-all active-dot" aria-label="Go to Slide 1"></button>
+                    <button class="review-dot h-2 w-2 rounded-full bg-purple/20 transition-all" aria-label="Go to Slide 2"></button>
+                    <button class="review-dot h-2 w-2 rounded-full bg-purple/20 transition-all" aria-label="Go to Slide 3"></button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 9 — TOP DESTINATIONS -->
+    <section class="max-w-7xl mx-auto px-6 md:px-12 py-20">
+        <!-- Section Header -->
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <span class="block text-[10px] font-bold tracking-[0.25em] text-purple uppercase mb-2">Explore the World's Wonders</span>
+                <h2 class="text-3xl md:text-4xl font-bold font-display text-purple-dark">TOP DESTINATIONS</h2>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <a href="#all-destinations" class="text-xs font-bold tracking-wider text-purple hover:text-purple-light transition-all flex items-center uppercase">
+                    VIEW ALL <i data-lucide="arrow-right" class="h-3.5 w-3.5 ml-1.5"></i>
+                </a>
+                <!-- Slider controllers -->
+                <button id="prev-destinations" class="bg-white text-purple hover:bg-purple hover:text-white p-2.5 rounded-full transition-all flex items-center shadow-lg shadow-purple/15 hover-lift border border-purple/10" aria-label="Previous Slide">
+                    <i data-lucide="arrow-left" class="h-4 w-4"></i>
+                </button>
+                <button id="next-destinations" class="bg-purple text-white hover:bg-purple-light p-2.5 rounded-full transition-all flex items-center shadow-lg shadow-purple/15 hover-lift" aria-label="Next Slide">
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Destinations Slider Container -->
+        <div id="destinations-slider-container" class="flex gap-6 overflow-x-auto pb-6 scrollbar-none snap-x snap-mandatory">
+            
+            <!-- Maldives Card -->
+            <div class="min-w-[240px] md:min-w-[280px] flex-1 relative zoom-container h-[340px] rounded-2xl overflow-hidden shadow-lg snap-start group cursor-pointer hover-lift" data-aos="fade-up" data-aos-delay="100">
+                <img src="assets/destination_maldives.png" alt="Maldives Destination" class="w-full h-full object-cover zoom-img">
+                <!-- Overlay gradient -->
+                <div class="absolute inset-0 bg-gradient-to-t from-purple-dark/85 via-purple-dark/30 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-white text-lg font-bold font-display tracking-wide group-hover:text-gold transition-colors">Maldives</span>
+                </div>
+            </div>
+
+            <!-- Bali Card -->
+            <div class="min-w-[240px] md:min-w-[280px] flex-1 relative zoom-container h-[340px] rounded-2xl overflow-hidden shadow-lg snap-start group cursor-pointer hover-lift" data-aos="fade-up" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" alt="Bali Destination" class="w-full h-full object-cover zoom-img">
+                <div class="absolute inset-0 bg-gradient-to-t from-purple-dark/85 via-purple-dark/30 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-white text-lg font-bold font-display tracking-wide group-hover:text-gold transition-colors">Bali</span>
+                </div>
+            </div>
+
+            <!-- Dubai Card -->
+            <div class="min-w-[240px] md:min-w-[280px] flex-1 relative zoom-container h-[340px] rounded-2xl overflow-hidden shadow-lg snap-start group cursor-pointer hover-lift" data-aos="fade-up" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" alt="Dubai Destination" class="w-full h-full object-cover zoom-img">
+                <div class="absolute inset-0 bg-gradient-to-t from-purple-dark/85 via-purple-dark/30 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-white text-lg font-bold font-display tracking-wide group-hover:text-gold transition-colors">Dubai</span>
+                </div>
+            </div>
+
+            <!-- Paris Card -->
+            <div class="min-w-[240px] md:min-w-[280px] flex-1 relative zoom-container h-[340px] rounded-2xl overflow-hidden shadow-lg snap-start group cursor-pointer hover-lift" data-aos="fade-up" data-aos-delay="400">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" alt="Paris Destination" class="w-full h-full object-cover zoom-img">
+                <div class="absolute inset-0 bg-gradient-to-t from-purple-dark/85 via-purple-dark/30 to-transparent flex flex-col justify-end p-6">
+                    <span class="text-white text-lg font-bold font-display tracking-wide group-hover:text-gold transition-colors">Paris</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 9.5 — GALLERY -->
+    <section id="gallery" class="max-w-7xl mx-auto px-6 md:px-12 py-20" data-aos="fade-up">
+        <!-- Section Header -->
+        <div class="text-center max-w-xl mx-auto mb-12">
+            <span class="block text-[10px] font-bold tracking-[0.25em] text-purple uppercase mb-2">Visual Tour of Royalty</span>
+            <h2 class="text-3xl md:text-4xl font-bold font-display text-purple-dark uppercase">OUR GALLERY</h2>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Item 1: Palace Exterior -->
+            <div class="gallery-item relative overflow-hidden rounded-2xl aspect-[4/3] group cursor-pointer hover-lift shadow-lg shadow-purple/5" data-src="assets/purple_arunesha.png" data-caption="Arunesha Palace Exterior" data-aos="zoom-in" data-aos-delay="100">
+                <img src="assets/purple_arunesha.png" alt="Arunesha Palace Exterior" class="w-full h-full object-cover zoom-img" loading="lazy">
+                <div class="absolute inset-0 bg-purple-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+                    <div class="border border-gold/40 p-4 rounded-xl scale-95 group-hover:scale-100 transition-transform duration-300 flex flex-col items-center">
+                        <i data-lucide="zoom-in" class="h-6 w-6 text-gold mb-2"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider font-display uppercase">View Facade</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2: Spa -->
+            <div class="gallery-item relative overflow-hidden rounded-2xl aspect-[4/3] group cursor-pointer hover-lift shadow-lg shadow-purple/5" data-src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" data-caption="Royal Wellness Spa" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Royal Wellness Spa" class="w-full h-full object-cover zoom-img" loading="lazy">
+                <div class="absolute inset-0 bg-purple-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+                    <div class="border border-gold/40 p-4 rounded-xl scale-95 group-hover:scale-100 transition-transform duration-300 flex flex-col items-center">
+                        <i data-lucide="zoom-in" class="h-6 w-6 text-gold mb-2"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider font-display uppercase">View Spa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3: Deluxe Room -->
+            <div class="gallery-item relative overflow-hidden rounded-2xl aspect-[4/3] group cursor-pointer hover-lift shadow-lg shadow-purple/5" data-src="assets/deluxe_room.png" data-caption="Deluxe Heritage Room" data-aos="zoom-in" data-aos-delay="300">
+                <img src="assets/deluxe_room.png" alt="Deluxe Heritage Room" class="w-full h-full object-cover zoom-img" loading="lazy">
+                <div class="absolute inset-0 bg-purple-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+                    <div class="border border-gold/40 p-4 rounded-xl scale-95 group-hover:scale-100 transition-transform duration-300 flex flex-col items-center">
+                        <i data-lucide="zoom-in" class="h-6 w-6 text-gold mb-2"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider font-display uppercase">View Deluxe Room</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4: Lobby -->
+            <div class="gallery-item relative overflow-hidden rounded-2xl aspect-[4/3] group cursor-pointer hover-lift shadow-lg shadow-purple/5" data-src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" data-caption="The Maharaja Grand Lobby" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80" alt="The Maharaja Grand Lobby" class="w-full h-full object-cover zoom-img" loading="lazy">
+                <div class="absolute inset-0 bg-purple-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+                    <div class="border border-gold/40 p-4 rounded-xl scale-95 group-hover:scale-100 transition-transform duration-300 flex flex-col items-center">
+                        <i data-lucide="zoom-in" class="h-6 w-6 text-gold mb-2"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider font-display uppercase">View Lobby</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5: Executive Suite -->
+            <div class="gallery-item relative overflow-hidden rounded-2xl aspect-[4/3] group cursor-pointer hover-lift shadow-lg shadow-purple/5" data-src="assets/executive_suite.png" data-caption="Executive Royal Suite" data-aos="zoom-in" data-aos-delay="200">
+                <img src="assets/executive_suite.png" alt="Executive Royal Suite" class="w-full h-full object-cover zoom-img" loading="lazy">
+                <div class="absolute inset-0 bg-purple-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+                    <div class="border border-gold/40 p-4 rounded-xl scale-95 group-hover:scale-100 transition-transform duration-300 flex flex-col items-center">
+                        <i data-lucide="zoom-in" class="h-6 w-6 text-gold mb-2"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider font-display uppercase">View Executive Suite</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6: Infinity Pool -->
+            <div class="gallery-item relative overflow-hidden rounded-2xl aspect-[4/3] group cursor-pointer hover-lift shadow-lg shadow-purple/5" data-src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" data-caption="Mandala Infinity Pool" data-aos="zoom-in" data-aos-delay="300">
+                <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80" alt="Mandala Infinity Pool" class="w-full h-full object-cover zoom-img" loading="lazy">
+                <div class="absolute inset-0 bg-purple-dark/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4">
+                    <div class="border border-gold/40 p-4 rounded-xl scale-95 group-hover:scale-100 transition-transform duration-300 flex flex-col items-center">
+                        <i data-lucide="zoom-in" class="h-6 w-6 text-gold mb-2"></i>
+                        <span class="text-white text-xs font-semibold tracking-wider font-display uppercase">View Pool</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SECTION 10 — FOOTER -->
+    <footer id="contact" class="bg-purple-gradient text-white border-t border-gold/10">
+        <!-- Main Footer Links Grid -->
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-12">
+            
+            <!-- Col 1: Logo and About (Width: 3/12) -->
+            <div class="lg:col-span-3 space-y-6">
+                <a href="#home" class="flex items-center">
+                    <svg class="h-8 w-8 text-gold mr-3" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="50" cy="50" r="45" stroke="#F5C542" stroke-dasharray="2 2" />
+                        <circle cx="50" cy="50" r="38" stroke="#F5C542" />
+                        <path d="M50,15 L58,38 L85,38 L63,54 L72,80 L50,64 L28,80 L37,54 L15,38 L42,38 Z" fill="#F5C542" stroke="#F5C542" />
+                    </svg>
+                    <div>
+                        <span class="block text-md font-bold font-display tracking-wider text-white">ARUNESHA PALACE</span>
+                        <span class="block text-[8px] font-semibold tracking-[0.25em] text-gold uppercase">Luxury Stays</span>
+                    </div>
+                </a>
+                <p class="text-xs text-white/60 leading-relaxed font-normal">
+                    Experience luxury like never before. Your perfect stay starts here, wrapped in the royal heritage of our premium resort.
+                </p>
+                <!-- Contact Info & Address -->
+                <div class="space-y-3 pt-2 text-xs text-white/70 font-normal">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="map-pin" class="h-4 w-4 text-gold shrink-0 mt-0.5"></i>
+                        <span>
+                            Arunesha Palace,<br>
+                            Ring Road, So.Kilnachippet,<br>
+                            Tiruvannamalai - 606 611,<br>
+                            Tamil Nadu.
+                        </span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i data-lucide="phone" class="h-4 w-4 text-gold shrink-0"></i>
+                        <a href="tel:+917598326000" class="hover:text-gold transition-colors">+91 75983 26000</a>
+                    </div>
+                </div>
+                <!-- Social media icons -->
+                <div class="flex space-x-3 pt-2">
+                    <a href="#facebook" class="h-8 w-8 rounded-full bg-white/5 hover:bg-gold text-white hover:text-purple-dark flex items-center justify-center transition-all" aria-label="Facebook">
+                        <i data-lucide="facebook" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#twitter" class="h-8 w-8 rounded-full bg-white/5 hover:bg-gold text-white hover:text-purple-dark flex items-center justify-center transition-all" aria-label="Twitter">
+                        <i data-lucide="twitter" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#instagram" class="h-8 w-8 rounded-full bg-white/5 hover:bg-gold text-white hover:text-purple-dark flex items-center justify-center transition-all" aria-label="Instagram">
+                        <i data-lucide="instagram" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#youtube" class="h-8 w-8 rounded-full bg-white/5 hover:bg-gold text-white hover:text-purple-dark flex items-center justify-center transition-all" aria-label="YouTube">
+                        <i data-lucide="youtube" class="h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Col 2: Quick Links (Width: 2/12) -->
+            <div class="lg:col-span-2">
+                <h4 class="font-bold text-xs uppercase tracking-[0.2em] text-gold mb-6 font-display">Quick Links</h4>
+                <ul class="space-y-3 text-xs text-white/60">
+                    <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                    <li><a href="#rooms" class="hover:text-gold transition-colors">Rooms</a></li>
+                    <li><a href="#suites" class="hover:text-gold transition-colors">Suites</a></li>
+                    <li><a href="#offers" class="hover:text-gold transition-colors">Offers</a></li>
+                    <li><a href="#facilities" class="hover:text-gold transition-colors">Facilities</a></li>
+                    <li><a href="#gallery" class="hover:text-gold transition-colors">Gallery</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Company (Width: 2/12) -->
+            <div class="lg:col-span-2">
+                <h4 class="font-bold text-xs uppercase tracking-[0.2em] text-gold mb-6 font-display">Company</h4>
+                <ul class="space-y-3 text-xs text-white/60">
+                    <li><a href="#about" class="hover:text-gold transition-colors">About Us</a></li>
+                    <li><a href="#careers" class="hover:text-gold transition-colors">Careers</a></li>
+                    <li><a href="#blog" class="hover:text-gold transition-colors">Blog</a></li>
+                    <li><a href="#privacy" class="hover:text-gold transition-colors">Privacy Policy</a></li>
+                    <li><a href="#terms" class="hover:text-gold transition-colors">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Support (Width: 2/12) -->
+            <div class="lg:col-span-2">
+                <h4 class="font-bold text-xs uppercase tracking-[0.2em] text-gold mb-6 font-display">Support</h4>
+                <ul class="space-y-3 text-xs text-white/60">
+                    <li><a href="#help" class="hover:text-gold transition-colors">Help Center</a></li>
+                    <li><a href="#contact" class="hover:text-gold transition-colors">Contact Us</a></li>
+                    <li><a href="#faqs" class="hover:text-gold transition-colors">FAQs</a></li>
+                    <li><a href="#guide" class="hover:text-gold transition-colors">Booking Guide</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 5: Newsletter (Width: 3/12) -->
+            <div class="lg:col-span-3 space-y-4">
+                <h4 class="font-bold text-xs uppercase tracking-[0.2em] text-gold mb-6 font-display">Newsletter</h4>
+                <p class="text-xs text-white/60 leading-relaxed font-normal">
+                    Subscribe to get exclusive offers and travel inspiration.
+                </p>
+                <!-- Newsletter form -->
+                <form id="newsletter-form" class="relative flex items-center border border-white/20 rounded-xl overflow-hidden focus-within:border-gold transition-colors bg-white/5">
+                    <input type="email" placeholder="Enter your email" class="w-full px-4 py-3 bg-transparent text-xs text-white placeholder-white/35 focus:outline-none" required>
+                    <button type="submit" class="bg-gold hover:bg-gold-hover text-purple-dark px-4 py-3.5 flex items-center justify-center transition-colors" aria-label="Subscribe">
+                        <i data-lucide="send" class="h-4 w-4"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Bottom Copyright / Payment Badges -->
+        <div class="border-t border-white/5 py-6 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center gap-4 text-xs text-white/40 font-normal">
+            <div>
+                © 2025 Arunesha Palace. All rights reserved.
+            </div>
+            <!-- Custom Payment icons -->
+            <div class="flex items-center space-x-4">
+                <span class="font-bold tracking-widest text-[9px] uppercase">VISA</span>
+                <span class="font-bold tracking-widest text-[9px] uppercase">MASTERCARD</span>
+                <span class="font-bold tracking-widest text-[9px] uppercase">AMEX</span>
+                <span class="font-bold tracking-widest text-[9px] uppercase">PAYPAL</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla Javascript functionality linking script -->
+    <script type="module" src="script.js"></script>
+
+    <!-- Custom inline script for handling visual date values mapping -->
+    <script>
+        function updateCustomDateDisplay(type) {
+            const dateInput = document.getElementById(type + '-date');
+            const displayVal = document.getElementById(type + '-display-val');
+            const displayDay = document.getElementById(type + '-display-day');
+            
+            if (dateInput && displayVal && displayDay) {
+                const dateValue = new Date(dateInput.value);
+                if (!isNaN(dateValue.getTime())) {
+                    // Formatted Date: 28 May 2025
+                    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                    const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                    
+                    const dayName = days[dateValue.getDay()];
+                    const monthName = months[dateValue.getMonth()];
+                    const dateNum = dateValue.getDate();
+                    const yearNum = dateValue.getFullYear();
+                    
+                    displayVal.textContent = `${dateNum} ${monthName} ${yearNum}`;
+                    displayDay.textContent = dayName;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
