@@ -294,6 +294,7 @@ function createBookingModal() {
                             <option value="Deluxe Room">Deluxe Room (₹3,000 / Night)</option>
                             <option value="Executive Suite">Executive Suite (₹4,500 / Night)</option>
                             <option value="Premium Suite">Premium Suite (₹6,000 / Night)</option>
+                            <option value="Double Room">Double Room (₹5,000 / Night)</option>
                         </select>
                     </div>
                 </div>
