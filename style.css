@@ -308,5 +308,34 @@ h1, h2, h3, h4, h5, h6, .font-display {
     border-color: var(--color-gold) !important;
     box-shadow: 0 0 10px rgba(245, 197, 66, 0.3) !important;
 }
+#extracharge {
+    position: relative;
+    cursor: pointer;
+}
 
+#extracharge::after {
+    content: "                         Extra guests will be charged ₹500 per person.";
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    background-color: #333;
+    color: #fff;
+    padding: 2px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    
+    font-size: 14px;
+    z-index: 1000;
+}
+
+#extracharge:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
 
