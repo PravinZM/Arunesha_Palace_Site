@@ -291,10 +291,10 @@ function createBookingModal() {
                         <label class="block text-[10px] uppercase font-bold tracking-wider text-purple-dark/50 mb-1">Room / Suite Type</label>
                         <select id="modal-room-type" name="room_type" class="w-full px-4 py-2.5 rounded-xl border border-purple/20 bg-white/70 text-sm luxury-input cursor-pointer" required>
                             <option value="" disabled selected>Select a room type</option>
-                            <option value="Deluxe Room">Executive Suite (₹3,000 / Night)</option>
-                            <option value="Executive Suite">Family Room (₹4,500 / Night)</option>
-                            <option value="Premium Suite">VIP Room (₹6,000 / Night)</option>
-                            <option value="Double Room">Double Room (₹5,000 / Night)</option>
+                            <option value="Deluxe Room">Executive Suite (₹4,500 / Night)</option>
+                            <option value="Executive Suite">Family Room (₹6,500 / Night)</option>
+                            <option value="Premium Suite">VIP Room (₹5,500 / Night)</option>
+                            <option value="Double Room">Double Room (₹2,500 / Night)</option>
                         </select>
                     </div>
                 </div>
